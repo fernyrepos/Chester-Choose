@@ -132,13 +132,17 @@ namespace ChesterChoose
             {
                 safetyLimit--;
                 Find.TickManager.DebugSetTicksGame(Find.TickManager.TicksGame + 1000);
-                foreach (var incident in Find.Storyteller.MakeIncidentsForInterval())
+                foreach (var fi in Find.Storyteller.MakeIncidentsForInterval())
                 {
-                    if (!ChesterChooseMod.settings.allowSameEventTwice && list.Any(i => i.def == incident.def))
+                    if (fi.IsBlacklisted())
                     {
                         continue;
                     }
-                    list.Add(incident);
+                    if (!ChesterChooseMod.settings.allowSameEventTwice && list.Any(i => i.def == fi.def))
+                    {
+                        continue;
+                    }
+                    list.Add(fi);
                     if (list.Count >= drawAmount)
                     {
                         break;
