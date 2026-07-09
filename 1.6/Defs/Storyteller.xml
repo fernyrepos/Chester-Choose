@@ -5,7 +5,7 @@
     <label>Chester Choose</label>
     <description>todo</description>
     <portraitLarge>ChesterChoose/Chester</portraitLarge>
-    <portraitTiny>ChesterChoose/Chester</portraitTiny>
+    <portraitTiny>ChesterChoose/ChesterTiny</portraitTiny>
     <listOrder>50</listOrder>
     <comps>
       <li Class="StorytellerCompProperties_ClassicIntro" />
