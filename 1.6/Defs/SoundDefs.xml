@@ -11,7 +11,7 @@
             <clipFolderPath>ChesterChoose/Deal</clipFolderPath>
           </li>
         </grains>
-        <volumeRange>48~54</volumeRange>
+        <volumeRange>60~65</volumeRange>
         <pitchRange>0.6~1.5</pitchRange>
       </li>
     </subSounds>
@@ -27,7 +27,7 @@
             <clipFolderPath>ChesterChoose/Flip</clipFolderPath>
           </li>
         </grains>
-        <volumeRange>48~54</volumeRange>
+        <volumeRange>60~65</volumeRange>
         <pitchRange>0.6~1.5</pitchRange>
       </li>
     </subSounds>
@@ -43,7 +43,7 @@
             <clipPath>ChesterChoose/Shuffle</clipPath>
           </li>
         </grains>
-        <volumeRange>38~38</volumeRange>
+        <volumeRange>40~45</volumeRange>
         <pitchRange>0.85~1.15</pitchRange>
       </li>
     </subSounds>
@@ -55,12 +55,12 @@
       <li>
         <onCamera>True</onCamera>
         <grains>
-          <li Class="AudioGrain_Clip">
-            <clipPath>UI/TinyBell</clipPath>
+          <li Class="AudioGrain_Folder">
+            <clipFolderPath>ChesterChoose/Deal</clipFolderPath>
           </li>
         </grains>
-        <volumeRange>9~9</volumeRange>
-        <pitchRange>0.85~1.15</pitchRange>
+        <volumeRange>80~80</volumeRange>
+        <pitchRange>0.6~1.5</pitchRange>
       </li>
     </subSounds>
   </SoundDef>
