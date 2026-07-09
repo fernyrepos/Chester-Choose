@@ -65,7 +65,7 @@ namespace ChesterChoose
             var validDefs = new List<IncidentDef>();
             foreach (var def in DefDatabase<IncidentDef>.AllDefsListForReading)
             {
-                if (def.hidden || !def.TargetAllowed(target)) continue;
+                if (def.hidden || !def.TargetAllowed(target) || def.IsBlacklisted()) continue;
                 var p = StorytellerUtility.DefaultParmsNow(def.category, target);
                 if (def.Worker.CanFireNow(p))
                 {
