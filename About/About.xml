@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <ModMetaData>
-    <name>Chester Choose</name>
+    <name>Chester Choose - Progression Storytellers</name>
     <author>ferny</author>
     <packageId>ferny.ChesterChoose</packageId>
-    <description></description>
+    <description>Chester believes agency is the key to capitvating a curious minded audience while performing tricks with his dog Rico.\n\nWhen an event occurs, Chester will present you with multiple options for what the event could be. You draw from his deck, but the choice always lands upon you.</description>
     <supportedVersions>
         <li>1.6</li>
     </supportedVersions>
@@ -16,4 +16,12 @@
         <li>Ludeon.RimWorld.Odyssey</li>
         <li>brrainz.harmony</li>
     </loadAfter>
+    <modDependencies>
+        <li>
+        <packageId>brrainz.harmony</packageId>
+        <displayName>Harmony</displayName>
+        <downloadUrl>https://github.com/pardeike/HarmonyRimWorld/releases/latest</downloadUrl>
+        <steamWorkshopUrl>https://steamcommunity.com/workshop/filedetails/?id=2009463077</steamWorkshopUrl>
+        </li>
+    </modDependencies>
 </ModMetaData>
