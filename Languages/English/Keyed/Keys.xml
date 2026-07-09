@@ -32,4 +32,5 @@
   <CC_PickACard8>"Pick a card, any card!"</CC_PickACard8>
   <CC_PickACard9>"Pick a card, any card!"</CC_PickACard9>
   <CC_PickACard10>"Pick a card, any card!"</CC_PickACard10>
-</LanguageData>
+  <CC_PickOneCard>"Pick this card."</CC_PickOneCard>
+  </LanguageData>
