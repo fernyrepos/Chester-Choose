@@ -7,12 +7,12 @@
       <li>
         <onCamera>True</onCamera>
         <grains>
-          <li Class="AudioGrain_Clip">
-            <clipPath>UI/TinyBell</clipPath>
+          <li Class="AudioGrain_Folder">
+            <clipFolderPath>ChesterChoose/Deal</clipFolderPath>
           </li>
         </grains>
-        <volumeRange>9~9</volumeRange>
-        <pitchRange>0.85~1.15</pitchRange>
+        <volumeRange>48~54</volumeRange>
+        <pitchRange>0.6~1.5</pitchRange>
       </li>
     </subSounds>
   </SoundDef>
@@ -23,12 +23,12 @@
       <li>
         <onCamera>True</onCamera>
         <grains>
-          <li Class="AudioGrain_Clip">
-            <clipPath>UI/TinyBell</clipPath>
+          <li Class="AudioGrain_Folder">
+            <clipFolderPath>ChesterChoose/Flip</clipFolderPath>
           </li>
         </grains>
-        <volumeRange>9~9</volumeRange>
-        <pitchRange>0.85~1.15</pitchRange>
+        <volumeRange>48~54</volumeRange>
+        <pitchRange>0.6~1.5</pitchRange>
       </li>
     </subSounds>
   </SoundDef>
@@ -40,10 +40,10 @@
         <onCamera>True</onCamera>
         <grains>
           <li Class="AudioGrain_Clip">
-            <clipPath>UI/TinyBell</clipPath>
+            <clipPath>ChesterChoose/Shuffle</clipPath>
           </li>
         </grains>
-        <volumeRange>9~9</volumeRange>
+        <volumeRange>38~38</volumeRange>
         <pitchRange>0.85~1.15</pitchRange>
       </li>
     </subSounds>
