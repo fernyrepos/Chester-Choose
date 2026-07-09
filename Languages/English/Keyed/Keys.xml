@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <CC_SettingsTitle>Rules of the Game</CC_SettingsTitle>
+  <CC_ResetToDefault>Reset to default</CC_ResetToDefault>
+  <CC_DrawEventsOn>You will draw event cards on</CC_DrawEventsOn>
+  <CC_DrawBadEvents>Bad events</CC_DrawBadEvents>
+  <CC_DrawOtherEvents>Other events</CC_DrawOtherEvents>
+  <CC_HowManyCards>How many cards will you draw?</CC_HowManyCards>
+  <CC_CardsLabel>{0} cards</CC_CardsLabel>
+  <CC_ChesterDeckDesc>Chester's deck is determined by what he feels is best for your game narratively. You can instead request your deck to be truly random.</CC_ChesterDeckDesc>
+  <CC_RandomDeck>Random deck</CC_RandomDeck>
+  <CC_AllowSameEventTwice>Allow drawing same event twice in a single hand</CC_AllowSameEventTwice>
+  <CC_BlindDrawsDesc>Blind draws give you a button to draw from the deck at any point in the story at your own will. You can draw any event card.</CC_BlindDrawsDesc>
+  <CC_BlindDraws>Blind draws</CC_BlindDraws>
+  <CC_BlindDrawLabel>Blindly draw {0} card</CC_BlindDrawLabel>
+  <CC_BlindDrawLabelPlural>Blindly draw {0} cards</CC_BlindDrawLabelPlural>
+  <CC_RedrawsDesc>Redraws let you refresh your hand, but discard the previous choices entirely. Make sure you are comfortable leaving them behind.</CC_RedrawsDesc>
+  <CC_Redraws>Redraws</CC_Redraws>
+  <CC_RedrawsLabel>{0} redraw</CC_RedrawsLabel>
+  <CC_RedrawsLabelPlural>{0} redraws</CC_RedrawsLabelPlural>
+  <CC_ShowEventPoints>Show event point scores</CC_ShowEventPoints>
+  <CC_Points>{0} points</CC_Points>
+  <CC_AllowRedrawingBlindDraws>Also allow redrawing blind draws</CC_AllowRedrawingBlindDraws>
+
+  <CC_PickACard1>"Pick a card, any card!"</CC_PickACard1>
+  <CC_PickACard2>"Pick a card, any card!"</CC_PickACard2>
+  <CC_PickACard3>"Pick a card, any card!"</CC_PickACard3>
+  <CC_PickACard4>"Pick a card, any card!"</CC_PickACard4>
+  <CC_PickACard5>"Pick a card, any card!"</CC_PickACard5>
+  <CC_PickACard6>"Pick a card, any card!"</CC_PickACard6>
+  <CC_PickACard7>"Pick a card, any card!"</CC_PickACard7>
+  <CC_PickACard8>"Pick a card, any card!"</CC_PickACard8>
+  <CC_PickACard9>"Pick a card, any card!"</CC_PickACard9>
+  <CC_PickACard10>"Pick a card, any card!"</CC_PickACard10>
+</LanguageData>

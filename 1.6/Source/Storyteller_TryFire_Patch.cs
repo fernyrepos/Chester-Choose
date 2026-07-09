@@ -1,0 +1,49 @@
+using HarmonyLib;
+using RimWorld;
+using Verse;
+
+namespace ChesterChoose
+{
+    [HarmonyPatch(typeof(Storyteller), "TryFire")]
+    public static class Storyteller_TryFire_Patch
+    {
+        public static bool IsThreatIncident(this IncidentDef def)
+        {
+            return def.category == IncidentCategoryDefOf.ThreatBig
+                || def.category == IncidentCategoryDefOf.ThreatSmall
+                || def.category == IncidentCategoryDefOf.DiseaseHuman
+                || def.category == DefsOf.DiseaseAnimal
+                || def.category == IncidentCategoryDefOf.DeepDrillInfestation
+                || def.IsAnomalyIncident
+                || def.letterDef == LetterDefOf.ThreatBig
+                || def.letterDef == LetterDefOf.NegativeEvent
+                || def.letterDef == LetterDefOf.ThreatSmall;
+        }
+
+        public static bool Prefix(FiringIncident fi, ref bool __result)
+        {
+            if (Find.Storyteller?.def != DefsOf.CC_ChesterChoose || fi.def.hidden || fi.def.Worker.CanFireNow(fi.parms) is false)
+            {
+                return true;
+            }
+
+            if (State.executingEvents.Contains(fi))
+            {
+                State.executingEvents.Remove(fi);
+                return true;
+            }
+
+            var isBad = IsThreatIncident(fi.def);
+
+            if ((isBad && ChesterChooseMod.settings.drawBadEvents) || (isBad is false && ChesterChooseMod.settings.drawOtherEvents))
+            {
+                var list = State.GenerateRedrawCards(ChesterChooseMod.settings.cardDrawAmount, fi);
+                var dialog = new Dialog_ChesterCards(list, false, ChesterChooseMod.settings.allowRedraws ? ChesterChooseMod.settings.redrawAmount : 0, ChesterChooseMod.settings.cardDrawAmount);
+                Find.WindowStack.Add(dialog);
+                __result = true;
+                return false;
+            }
+            return true;
+        }
+    }
+}
