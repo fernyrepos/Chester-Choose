@@ -40,12 +40,11 @@ namespace ChesterChoose
         private int drawAmount;
 
         private const float CardWidth = 200f;
-        private const float CardHeight = 280f;
+        private const float CardHeight = 319f;
         private const float CardSpacing = 20f;
         private const float DealDuration = 0.5f;
-        private const float FlipDuration = 0.3f;
-        private const float SelectDuration = 0.5f;
-
+        private const float FlipDuration = 0.21f;
+        private const float SelectDuration = 0.15f;
         public override Vector2 InitialSize
         {
             get
@@ -101,9 +100,17 @@ namespace ChesterChoose
                 var redrawBtnRect = new Rect(inRect.width - 50f, 60f, 28f, 28f);
                 if (Widgets.ButtonImage(redrawBtnRect, Reroll))
                 {
+                    DefsOf.CC_RedrawCard.PlayOneShotOnCamera();
                     redrawsLeft--;
-                    var original = cards.FirstOrDefault()?.incident;
-                    pendingRedrawIncidents = State.GenerateRedrawCards(drawAmount, original);
+                    if (isBlindDraw)
+                    {
+                        pendingRedrawIncidents = State.GenerateBlindCards(drawAmount);
+                    }
+                    else
+                    {
+                        var original = cards.FirstOrDefault()?.incident;
+                        pendingRedrawIncidents = State.GenerateRedrawCards(drawAmount, original);
+                    }
                     isReturning = true;
                     returnStartTime = Time.realtimeSinceStartup;
                     foreach (var card in cards)

@@ -44,7 +44,7 @@ namespace ChesterChoose
             var deckRect = new Rect(0, 20f, inRect.width, inRect.height - 20f);
             if (Widgets.ButtonImage(deckRect, Dialog_ChesterCards.ChesterDeck))
             {
-                var list = State.GenerateRedrawCards(ChesterChooseMod.settings.blindDrawAmount, null);
+                var list = State.GenerateBlindCards(ChesterChooseMod.settings.blindDrawAmount);
                 var dialog = new Dialog_ChesterCards(list, true, ChesterChooseMod.settings.allowRedraws ? ChesterChooseMod.settings.redrawAmount : 0, ChesterChooseMod.settings.blindDrawAmount);
                 Find.WindowStack.Add(dialog);
             }

@@ -40,7 +40,7 @@ namespace ChesterChoose
             list.CheckboxLabeled("CC_DrawOtherEvents".Translate(), ref settings.drawOtherEvents);
 
             list.Gap();
-            list.Label("CC_HowManyCards".Translate());
+            list.Label("CC_HowManyCards".Translate() + ": " + settings.cardDrawAmount);
             settings.cardDrawAmount = (int)list.Slider(settings.cardDrawAmount, 1, 5);
 
             list.Gap();
@@ -50,7 +50,7 @@ namespace ChesterChoose
 
             list.Gap();
             list.Label("CC_BlindDrawsDesc".Translate());
-            list.CheckboxLabeled("CC_BlindDraws".Translate(), ref settings.blindDraws);
+            list.CheckboxLabeled("CC_BlindDraws".Translate() +(settings.blindDraws ? ": " + settings.blindDrawAmount : ""), ref settings.blindDraws);
             if (settings.blindDraws)
             {
                 settings.blindDrawAmount = (int)list.Slider(settings.blindDrawAmount, 1, 5);
@@ -58,7 +58,7 @@ namespace ChesterChoose
 
             list.Gap();
             list.Label("CC_RedrawsDesc".Translate());
-            list.CheckboxLabeled("CC_Redraws".Translate(), ref settings.allowRedraws);
+            list.CheckboxLabeled("CC_Redraws".Translate() + (settings.allowRedraws ? ": " + settings.redrawAmount : ""), ref settings.allowRedraws);
             if (settings.allowRedraws)
             {
                 settings.redrawAmount = (int)list.Slider(settings.redrawAmount, 1, 5);
@@ -76,5 +76,11 @@ namespace ChesterChoose
         }
 
         public override string SettingsCategory() => Content.Name;
+
+        public override void WriteSettings()
+        {
+            base.WriteSettings();
+            State.EnsureDeckWindow();
+        }
     }
 }

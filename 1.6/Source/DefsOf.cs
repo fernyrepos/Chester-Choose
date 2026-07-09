@@ -11,6 +11,7 @@ namespace ChesterChoose
         public static IncidentCategoryDef DiseaseAnimal;
         public static SoundDef CC_DealCard;
         public static SoundDef CC_FlipCard;
+        public static SoundDef CC_RedrawCard;
 
         static DefsOf()
         {

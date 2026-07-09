@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using RimWorld;
 using UnityEngine;
 using Verse;
@@ -55,6 +56,47 @@ namespace ChesterChoose
             Find.WindowStack.Add(deckWindow);
         }
 
+        public static List<FiringIncident> GenerateBlindCards(int drawAmount, IIncidentTarget target = null)
+        {
+            var list = new List<FiringIncident>();
+            target ??= Find.AnyPlayerHomeMap;
+            if (target == null) return list;
+        
+            var validDefs = new List<IncidentDef>();
+            foreach (var def in DefDatabase<IncidentDef>.AllDefsListForReading)
+            {
+                if (def.hidden || !def.TargetAllowed(target)) continue;
+                var p = StorytellerUtility.DefaultParmsNow(def.category, target);
+                if (def.Worker.CanFireNow(p))
+                {
+                    validDefs.Add(def);
+                }
+            }
+        
+            int attempts = 0;
+            while (list.Count < drawAmount && attempts < 100 && validDefs.Any())
+            {
+                attempts++;
+                if (!validDefs.TryRandomElementByWeight(d => Mathf.Max(0.01f, d.Worker.BaseChanceThisGame * d.Worker.ChanceFactorNow(target)), out var chosenDef))
+                {
+                    chosenDef = validDefs.RandomElement();
+                }
+        
+                if (!ChesterChooseMod.settings.allowSameEventTwice && list.Any(i => i.def == chosenDef))
+                {
+                    validDefs.Remove(chosenDef);
+                    continue;
+                }
+        
+                var parms = StorytellerUtility.DefaultParmsNow(chosenDef.category, target);
+                if (parms.points >= 0f) parms.points *= new FloatRange(0.5f, 1.5f).RandomInRange;
+        
+                list.Add(new FiringIncident(chosenDef, null, parms));
+            }
+        
+            return list;
+        }
+        
         public static List<FiringIncident> GenerateRedrawCards(int drawAmount, FiringIncident originalIncident = null)
         {
             var list = new List<FiringIncident>();
