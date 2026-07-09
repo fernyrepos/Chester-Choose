@@ -65,7 +65,7 @@ namespace ChesterChoose
             closeOnClickedOutside = false;
             closeOnCancel = false;
 
-            headerText = drawAmount == 1 ? "CC_PickOneCard".Translate() : ("CC_PickACard" + Rand.RangeInclusive(1, 10)).Translate();
+            headerText = drawAmount == 1 ? ("CC_PickOneCard" + Rand.RangeInclusive(1, 10)).Translate() : ("CC_PickACard" + Rand.RangeInclusive(1, 10)).Translate();
             DealNewCards(incidents);
         }
 

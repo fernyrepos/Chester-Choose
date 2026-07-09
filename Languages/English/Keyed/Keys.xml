@@ -32,5 +32,14 @@
   <CC_PickACard8>"Pick a card, any card!"</CC_PickACard8>
   <CC_PickACard9>"Pick a card, any card!"</CC_PickACard9>
   <CC_PickACard10>"Pick a card, any card!"</CC_PickACard10>
-  <CC_PickOneCard>"Pick this card."</CC_PickOneCard>
+  <CC_PickOneCard1>"Pick this card."</CC_PickOneCard1>
+  <CC_PickOneCard2>"Pick this card."</CC_PickOneCard2>
+  <CC_PickOneCard3>"Pick this card."</CC_PickOneCard3>
+  <CC_PickOneCard4>"Pick this card."</CC_PickOneCard4>
+  <CC_PickOneCard5>"Pick this card."</CC_PickOneCard5>
+  <CC_PickOneCard6>"Pick this card."</CC_PickOneCard6>
+  <CC_PickOneCard7>"Pick this card."</CC_PickOneCard7>
+  <CC_PickOneCard8>"Pick this card."</CC_PickOneCard8>
+  <CC_PickOneCard9>"Pick this card."</CC_PickOneCard9>
+  <CC_PickOneCard10>"Pick this card."</CC_PickOneCard10>
   </LanguageData>
