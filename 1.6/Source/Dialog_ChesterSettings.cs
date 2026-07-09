@@ -198,6 +198,7 @@ namespace ChesterChoose
         public override void PostClose()
         {
             base.PostClose();
+            ChesterChooseMod.settings.Write();
             State.EnsureDeckWindow();
         }
     }

@@ -50,7 +50,7 @@ namespace ChesterChoose
 
             list.Gap();
             list.Label("CC_BlindDrawsDesc".Translate());
-            list.CheckboxLabeled("CC_BlindDraws".Translate() +(settings.blindDraws ? ": " + settings.blindDrawAmount : ""), ref settings.blindDraws);
+            list.CheckboxLabeled("CC_BlindDraws".Translate() + (settings.blindDraws ? ": " + settings.blindDrawAmount : ""), ref settings.blindDraws);
             if (settings.blindDraws)
             {
                 settings.blindDrawAmount = (int)list.Slider(settings.blindDrawAmount, 1, 5);

@@ -125,7 +125,7 @@ namespace ChesterChoose
             var totalWidth = cards.Count * CardWidth + Mathf.Max(0, cards.Count - 1) * CardSpacing;
             var startX = cardsAreaX + (cardsAreaWidth - totalWidth) / 2f;
             var targetY = (inRect.height - CardHeight) / 2f;
-
+            targetY += 20;
             foreach (var card in cards)
             {
                 var index = cards.IndexOf(card);
@@ -236,6 +236,7 @@ namespace ChesterChoose
                     {
                         card.isSelected = true;
                         card.selectStartTime = Time.realtimeSinceStartup;
+                        DefsOf.CC_ChooseCard.PlayOneShotOnCamera();
                     }
                 }
             }

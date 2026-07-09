@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+    <ChesterChoose.IncidentBlacklistDef>
+        <defName>CC_IncidentBlacklist</defName>
+        <blacklist>
+            <li>OrbitalTraderArrival</li>
+            <li>ShipChunkDrop</li>
+        </blacklist>
+    </ChesterChoose.IncidentBlacklistDef>
+</Defs>

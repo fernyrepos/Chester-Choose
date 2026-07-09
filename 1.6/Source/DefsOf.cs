@@ -12,6 +12,7 @@ namespace ChesterChoose
         public static SoundDef CC_DealCard;
         public static SoundDef CC_FlipCard;
         public static SoundDef CC_RedrawCard;
+        public static SoundDef CC_ChooseCard;
 
         static DefsOf()
         {

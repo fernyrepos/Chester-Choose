@@ -7,6 +7,16 @@ namespace ChesterChoose
     [HarmonyPatch(typeof(Storyteller), "TryFire")]
     public static class Storyteller_TryFire_Patch
     {
+        public static bool IsBlacklisted(this IncidentDef def)
+        {
+            foreach (var blacklistDef in DefDatabase<IncidentBlacklistDef>.AllDefs)
+            {
+                if (blacklistDef.blacklist.Contains(def.defName))
+                    return true;
+            }
+            return false;
+        }
+
         public static bool IsThreatIncident(this IncidentDef def)
         {
             return def.category == IncidentCategoryDefOf.ThreatBig
@@ -22,7 +32,7 @@ namespace ChesterChoose
 
         public static bool Prefix(FiringIncident fi, ref bool __result)
         {
-            if (Find.Storyteller?.def != DefsOf.CC_ChesterChoose || fi.def.hidden || fi.def.Worker.CanFireNow(fi.parms) is false)
+            if (Find.Storyteller?.def != DefsOf.CC_ChesterChoose || fi.def.hidden || fi.def.IsBlacklisted() || fi.def.Worker.CanFireNow(fi.parms) is false)
             {
                 return true;
             }
