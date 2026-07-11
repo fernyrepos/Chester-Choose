@@ -168,7 +168,14 @@ namespace ChesterChoose
                     {
                         card.fired = true;
                         State.executingEvents.Add(card.incident);
-                        Find.Storyteller.TryFire(card.incident);
+                        try
+                        {
+                            Find.Storyteller.TryFire(card.incident);
+                        }
+                        catch (System.Exception ex)
+                        {
+                            Log.Error($"ChesterChoose: Exception firing {card.incident.def} incident: {ex}");
+                        }
                         Close();
                     }
                 }
