@@ -23,23 +23,23 @@
   <CC_AllowRedrawingBlindDraws>Also allow redrawing blind draws</CC_AllowRedrawingBlindDraws>
 
   <CC_PickACard1>"Pick a card, any card!"</CC_PickACard1>
-  <CC_PickACard2>"Pick a card, any card!"</CC_PickACard2>
-  <CC_PickACard3>"Pick a card, any card!"</CC_PickACard3>
-  <CC_PickACard4>"Pick a card, any card!"</CC_PickACard4>
-  <CC_PickACard5>"Pick a card, any card!"</CC_PickACard5>
-  <CC_PickACard6>"Pick a card, any card!"</CC_PickACard6>
-  <CC_PickACard7>"Pick a card, any card!"</CC_PickACard7>
-  <CC_PickACard8>"Pick a card, any card!"</CC_PickACard8>
-  <CC_PickACard9>"Pick a card, any card!"</CC_PickACard9>
-  <CC_PickACard10>"Pick a card, any card!"</CC_PickACard10>
-  <CC_PickOneCard1>"Pick this card."</CC_PickOneCard1>
-  <CC_PickOneCard2>"Pick this card."</CC_PickOneCard2>
-  <CC_PickOneCard3>"Pick this card."</CC_PickOneCard3>
-  <CC_PickOneCard4>"Pick this card."</CC_PickOneCard4>
-  <CC_PickOneCard5>"Pick this card."</CC_PickOneCard5>
-  <CC_PickOneCard6>"Pick this card."</CC_PickOneCard6>
-  <CC_PickOneCard7>"Pick this card."</CC_PickOneCard7>
-  <CC_PickOneCard8>"Pick this card."</CC_PickOneCard8>
-  <CC_PickOneCard9>"Pick this card."</CC_PickOneCard9>
-  <CC_PickOneCard10>"Pick this card."</CC_PickOneCard10>
+  <CC_PickACard2>"Choose wisely."</CC_PickACard2>
+  <CC_PickACard3>"Take your time."</CC_PickACard3>
+  <CC_PickACard4>"Look at each carefully."</CC_PickACard4>
+  <CC_PickACard5>"Interesting hand."</CC_PickACard5>
+  <CC_PickACard6>"Make your choice."</CC_PickACard6>
+  <CC_PickACard7>"Which intrigues you?"</CC_PickACard7>
+  <CC_PickACard8>"What mood are you in?"</CC_PickACard8>
+  <CC_PickACard9>"Here's your hand."</CC_PickACard9>
+  <CC_PickACard10>"You know the drill."</CC_PickACard10>
+  <CC_PickOneCard1>"Here's your card."</CC_PickOneCard1>
+  <CC_PickOneCard2>"Hope it's good."</CC_PickOneCard2>
+  <CC_PickOneCard3>"Let's see."</CC_PickOneCard3>
+  <CC_PickOneCard4>"What could it be?"</CC_PickOneCard4>
+  <CC_PickOneCard5>"Interesting."</CC_PickOneCard5>
+  <CC_PickOneCard6>"Cross your fingers."</CC_PickOneCard6>
+  <CC_PickOneCard7>"Straight from the top of the deck."</CC_PickOneCard7>
+  <CC_PickOneCard8>"This is your card."</CC_PickOneCard8>
+  <CC_PickOneCard9>"You drew this card."</CC_PickOneCard9>
+  <CC_PickOneCard10>"Do you like it?"</CC_PickOneCard10>
   </LanguageData>
