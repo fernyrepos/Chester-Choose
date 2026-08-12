@@ -13,7 +13,7 @@ namespace ChesterChoose
         public int redrawAmount = 1;
         public bool blindDraws = false;
         public int blindDrawAmount = 1;
-        public bool showEventPointScores = true;
+        public bool showEventPointScores = false;
         public bool allowRedrawingBlindDraws = false;
 
         public override void ExposeData()
@@ -28,7 +28,7 @@ namespace ChesterChoose
             Scribe_Values.Look(ref redrawAmount, "redrawAmount", 1);
             Scribe_Values.Look(ref blindDraws, "blindDraws", false);
             Scribe_Values.Look(ref blindDrawAmount, "blindDrawAmount", 1);
-            Scribe_Values.Look(ref showEventPointScores, "showEventPointScores", true);
+            Scribe_Values.Look(ref showEventPointScores, "showEventPointScores", false);
             Scribe_Values.Look(ref allowRedrawingBlindDraws, "allowRedrawingBlindDraws", false);
         }
     }

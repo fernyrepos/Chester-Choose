@@ -191,7 +191,7 @@ namespace ChesterChoose
             settings.redrawAmount = 1;
             settings.blindDraws = false;
             settings.blindDrawAmount = 1;
-            settings.showEventPointScores = true;
+            settings.showEventPointScores = false;
             settings.allowRedrawingBlindDraws = false;
         }
 
