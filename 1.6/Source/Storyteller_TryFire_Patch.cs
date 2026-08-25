@@ -63,8 +63,10 @@ namespace ChesterChoose
 
             if ((isBad && ChesterChooseMod.settings.drawBadEvents) || (isBad is false && ChesterChooseMod.settings.drawOtherEvents))
             {
-                var list = State.GenerateRedrawCards(ChesterChooseMod.settings.cardDrawAmount, fi);
-                var dialog = new Dialog_ChesterCards(list, false, ChesterChooseMod.settings.allowRedraws ? ChesterChooseMod.settings.redrawAmount : 0, ChesterChooseMod.settings.cardDrawAmount);
+                var pool = isBad ? CardPool.ThreatsOnly
+                    : ChesterChooseMod.settings.badEventsInAllHands ? CardPool.Any : CardPool.NonThreatsOnly;
+                var list = State.GenerateRedrawCards(ChesterChooseMod.settings.cardDrawAmount, fi, pool);
+                var dialog = new Dialog_ChesterCards(list, false, ChesterChooseMod.settings.allowRedraws ? ChesterChooseMod.settings.redrawAmount : 0, ChesterChooseMod.settings.cardDrawAmount, pool);
                 Find.WindowStack.Add(dialog);
                 __result = true;
                 return false;

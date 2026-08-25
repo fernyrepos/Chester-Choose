@@ -6,6 +6,7 @@ namespace ChesterChoose
     {
         public bool drawBadEvents = true;
         public bool drawOtherEvents = true;
+        public bool badEventsInAllHands = false;
         public int cardDrawAmount = 3;
         public bool randomDeck = false;
         public bool allowSameEventTwice = true;
@@ -21,6 +22,7 @@ namespace ChesterChoose
             base.ExposeData();
             Scribe_Values.Look(ref drawBadEvents, "drawBadEvents", true);
             Scribe_Values.Look(ref drawOtherEvents, "drawOtherEvents", true);
+            Scribe_Values.Look(ref badEventsInAllHands, "badEventsInAllHands", false);
             Scribe_Values.Look(ref cardDrawAmount, "cardDrawAmount", 3);
             Scribe_Values.Look(ref randomDeck, "randomDeck", false);
             Scribe_Values.Look(ref allowSameEventTwice, "allowSameEventTwice", true);

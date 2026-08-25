@@ -23,6 +23,7 @@ namespace ChesterChoose
             {
                 settings.drawBadEvents = true;
                 settings.drawOtherEvents = true;
+                settings.badEventsInAllHands = false;
                 settings.cardDrawAmount = 3;
                 settings.randomDeck = false;
                 settings.allowSameEventTwice = true;
@@ -38,6 +39,7 @@ namespace ChesterChoose
             list.Label("CC_DrawEventsOn".Translate());
             list.CheckboxLabeled("CC_DrawBadEvents".Translate(), ref settings.drawBadEvents);
             list.CheckboxLabeled("CC_DrawOtherEvents".Translate(), ref settings.drawOtherEvents);
+            list.CheckboxLabeled("CC_BadEventsInAllHands".Translate(), ref settings.badEventsInAllHands);
 
             list.Gap();
             list.Label("CC_HowManyCards".Translate() + ": " + settings.cardDrawAmount);

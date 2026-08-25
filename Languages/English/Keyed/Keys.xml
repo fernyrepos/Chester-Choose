@@ -5,6 +5,7 @@
   <CC_DrawEventsOn>You will draw event cards on</CC_DrawEventsOn>
   <CC_DrawBadEvents>Bad events</CC_DrawBadEvents>
   <CC_DrawOtherEvents>Other events</CC_DrawOtherEvents>
+  <CC_BadEventsInAllHands>Potential for bad events in any hand</CC_BadEventsInAllHands>
   <CC_HowManyCards>How many cards will you draw?</CC_HowManyCards>
   <CC_CardsLabel>{0} cards</CC_CardsLabel>
   <CC_ChesterDeckDesc>Chester's deck is determined by what he feels is best for your game narratively. You can instead request your deck to be truly random.</CC_ChesterDeckDesc>

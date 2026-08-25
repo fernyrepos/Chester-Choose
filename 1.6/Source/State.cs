@@ -59,13 +59,20 @@ namespace ChesterChoose
         public static List<FiringIncident> GenerateBlindCards(int drawAmount, IIncidentTarget target = null)
         {
             var list = new List<FiringIncident>();
+            FillFromRandomPool(list, drawAmount, target, CardPool.Any);
+            return list;
+        }
+
+        private static void FillFromRandomPool(List<FiringIncident> list, int drawAmount, IIncidentTarget target, CardPool pool)
+        {
             target ??= Find.AnyPlayerHomeMap;
-            if (target == null) return list;
-        
+            if (target == null) return;
+
             var validDefs = new List<IncidentDef>();
             foreach (var def in DefDatabase<IncidentDef>.AllDefsListForReading)
             {
                 if (def.hidden || !def.TargetAllowed(target) || def.IsBlacklisted()) continue;
+                if (pool.Allows(def) is false) continue;
                 var p = StorytellerUtility.DefaultParmsNow(def.category, target);
                 if (def.Worker.CanFireNow(p))
                 {
@@ -93,11 +100,9 @@ namespace ChesterChoose
         
                 list.Add(new FiringIncident(chosenDef, null, parms));
             }
-        
-            return list;
         }
-        
-        public static List<FiringIncident> GenerateRedrawCards(int drawAmount, FiringIncident originalIncident = null)
+
+        public static List<FiringIncident> GenerateRedrawCards(int drawAmount, FiringIncident originalIncident = null, CardPool pool = CardPool.Any)
         {
             var list = new List<FiringIncident>();
             if (originalIncident != null)
@@ -138,6 +143,10 @@ namespace ChesterChoose
                     {
                         continue;
                     }
+                    if (pool.Allows(fi.def) is false)
+                    {
+                        continue;
+                    }
                     if (!ChesterChooseMod.settings.allowSameEventTwice && list.Any(i => i.def == fi.def))
                     {
                         continue;
@@ -161,6 +170,11 @@ namespace ChesterChoose
             {
                 Find.Storyteller.def = originalDef;
                 Find.Storyteller.Notify_DefChanged();
+            }
+
+            if (pool != CardPool.Any && list.Count < drawAmount)
+            {
+                FillFromRandomPool(list, drawAmount, originalIncident?.parms?.target, pool);
             }
 
             list.Shuffle();

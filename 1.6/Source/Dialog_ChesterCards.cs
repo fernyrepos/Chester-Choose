@@ -38,6 +38,7 @@ namespace ChesterChoose
         private float returnStartTime;
         private List<FiringIncident> pendingRedrawIncidents;
         private int drawAmount;
+        private CardPool cardPool;
 
         private const float CardWidth = 200f;
         private const float CardHeight = 319f;
@@ -54,11 +55,12 @@ namespace ChesterChoose
             }
         }
 
-        public Dialog_ChesterCards(List<FiringIncident> incidents, bool isBlindDraw, int redrawsLeft, int drawAmount)
+        public Dialog_ChesterCards(List<FiringIncident> incidents, bool isBlindDraw, int redrawsLeft, int drawAmount, CardPool cardPool = CardPool.Any)
         {
             this.isBlindDraw = isBlindDraw;
             this.redrawsLeft = redrawsLeft;
             this.drawAmount = drawAmount;
+            this.cardPool = cardPool;
 
             forcePause = true;
             absorbInputAroundWindow = true;
@@ -109,7 +111,7 @@ namespace ChesterChoose
                     else
                     {
                         var original = cards.FirstOrDefault()?.incident;
-                        pendingRedrawIncidents = State.GenerateRedrawCards(drawAmount, original);
+                        pendingRedrawIncidents = State.GenerateRedrawCards(drawAmount, original, cardPool);
                     }
                     isReturning = true;
                     returnStartTime = Time.realtimeSinceStartup;

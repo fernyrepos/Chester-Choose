@@ -50,11 +50,14 @@ namespace ChesterChoose
             Widgets.Label(new Rect(settingsRect.x, currentY, settingsRect.width, 24f), "CC_DrawEventsOn".Translate());
             currentY += 24f;
 
-            var badRect = new Rect(settingsRect.x, currentY, 150f, 30f);
+            var badRect = new Rect(settingsRect.x, currentY, 125f, 30f);
             settings.drawBadEvents = DrawCheckbox(badRect, "CC_DrawBadEvents".Translate(), settings.drawBadEvents);
 
-            var otherRect = new Rect(settingsRect.x + 160f, currentY, 150f, 30f);
+            var otherRect = new Rect(settingsRect.x + 130f, currentY, 140f, 30f);
             settings.drawOtherEvents = DrawCheckbox(otherRect, "CC_DrawOtherEvents".Translate(), settings.drawOtherEvents);
+
+            var allHandsRect = new Rect(settingsRect.x + 275f, currentY - 5f, settingsRect.width - 275f, 40f);
+            settings.badEventsInAllHands = DrawCheckbox(allHandsRect, "CC_BadEventsInAllHands".Translate(), settings.badEventsInAllHands);
 
             currentY += 35f;
             Widgets.Label(new Rect(settingsRect.x, currentY, settingsRect.width, 24f), "CC_HowManyCards".Translate());
@@ -184,6 +187,7 @@ namespace ChesterChoose
         {
             settings.drawBadEvents = true;
             settings.drawOtherEvents = true;
+            settings.badEventsInAllHands = false;
             settings.cardDrawAmount = 3;
             settings.randomDeck = false;
             settings.allowSameEventTwice = true;
