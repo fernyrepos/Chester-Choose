@@ -97,8 +97,14 @@ namespace ChesterChoose
         
                 var parms = StorytellerUtility.DefaultParmsNow(chosenDef.category, target);
                 if (parms.points >= 0f) parms.points *= new FloatRange(0.5f, 1.5f).RandomInRange;
-        
-                list.Add(new FiringIncident(chosenDef, null, parms));
+
+                var candidate = new FiringIncident(chosenDef, null, parms);
+                if (!RaidExecutionUtility.EnsureExecutableRaid(candidate))
+                {
+                    continue;
+                }
+
+                list.Add(candidate);
             }
         }
 
@@ -148,6 +154,10 @@ namespace ChesterChoose
                         continue;
                     }
                     if (!ChesterChooseMod.settings.allowSameEventTwice && list.Any(i => i.def == fi.def))
+                    {
+                        continue;
+                    }
+                    if (!RaidExecutionUtility.EnsureExecutableRaid(fi))
                     {
                         continue;
                     }
