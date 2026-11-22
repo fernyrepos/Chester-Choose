@@ -1,0 +1,13 @@
+Sounds/ChesterChoose/Deal/card1.ogg raw
+Sounds/ChesterChoose/Deal/card2.ogg raw
+Sounds/ChesterChoose/Deal/card3.ogg raw
+Sounds/ChesterChoose/Deal/card4.ogg raw
+Sounds/ChesterChoose/Deal/card5.ogg raw
+Sounds/ChesterChoose/Flip/flip.ogg raw
+Sounds/ChesterChoose/Shuffle.ogg raw
+Textures/ChesterCard.png.dds.split image:Default
+Textures/ChesterCardFlipped.png.dds.split image:Default
+Textures/ChesterChoose/Chester.png.dds.split image:Default
+Textures/ChesterChoose/ChesterTiny.png.dds.split image:Default
+Textures/ChesterDeck.png.dds.split image:Default
+Textures/Reroll.png.dds.split image:Default

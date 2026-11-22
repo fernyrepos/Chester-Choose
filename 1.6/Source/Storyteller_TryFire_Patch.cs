@@ -48,7 +48,7 @@ namespace ChesterChoose
 
         public static bool Prefix(FiringIncident fi, ref bool __result)
         {
-            if (Find.Storyteller?.def != DefsOf.CC_ChesterChoose || fi.IsBlacklisted())
+            if (Find.Storyteller?.def != DefsOf.CC_ChesterChoose)
             {
                 return true;
             }
@@ -56,6 +56,11 @@ namespace ChesterChoose
             if (State.executingEvents.Contains(fi))
             {
                 State.executingEvents.Remove(fi);
+                return true;
+            }
+
+            if (fi.IsBlacklisted())
+            {
                 return true;
             }
 
@@ -71,6 +76,7 @@ namespace ChesterChoose
                 __result = true;
                 return false;
             }
+
             return true;
         }
     }

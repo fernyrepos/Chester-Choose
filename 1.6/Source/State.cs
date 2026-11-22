@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using RimWorld;
@@ -60,6 +61,7 @@ namespace ChesterChoose
         {
             var list = new List<FiringIncident>();
             FillFromRandomPool(list, drawAmount, target, CardPool.Any);
+            EventViabilityUtility.PrimeCanFireNowCache(list);
             return list;
         }
 
@@ -99,12 +101,25 @@ namespace ChesterChoose
                 if (parms.points >= 0f) parms.points *= new FloatRange(0.5f, 1.5f).RandomInRange;
 
                 var candidate = new FiringIncident(chosenDef, null, parms);
-                if (!RaidExecutionUtility.EnsureExecutableRaid(candidate))
+                if (!EventViabilityUtility.CanActuallyFire(candidate))
                 {
                     continue;
                 }
 
                 list.Add(candidate);
+            }
+        }
+
+        private static void SwitchStorytellerDef(StorytellerDef def)
+        {
+            Find.Storyteller.def = def;
+            try
+            {
+                Find.Storyteller.Notify_DefChanged();
+            }
+            catch (Exception e)
+            {
+                Log.Error("[Chester Choose] a patch on Storyteller.Notify_DefChanged threw: " + e);
             }
         }
 
@@ -118,11 +133,6 @@ namespace ChesterChoose
 
             var useRandomDeck = ChesterChooseMod.settings.randomDeck;
             var originalDef = Find.Storyteller.def;
-            if (useRandomDeck)
-            {
-                Find.Storyteller.def = DefsOf.Randy;
-                Find.Storyteller.Notify_DefChanged();
-            }
 
             var targets = Find.Storyteller.AllIncidentTargets;
             var savedStates = new Dictionary<IIncidentTarget, StoryState>();
@@ -135,59 +145,71 @@ namespace ChesterChoose
             }
 
             var originalQueue = Find.Storyteller.incidentQueue;
-            Find.Storyteller.incidentQueue = new IncidentQueue();
             var ticksGameStart = Find.TickManager.TicksGame;
-            var safetyLimit = 5000;
 
-            while (list.Count < drawAmount && safetyLimit > 0)
+            try
             {
-                safetyLimit--;
-                Find.TickManager.DebugSetTicksGame(Find.TickManager.TicksGame + 1000);
-                foreach (var fi in Find.Storyteller.MakeIncidentsForInterval())
+                if (useRandomDeck)
                 {
-                    if (fi.IsBlacklisted())
+                    SwitchStorytellerDef(DefsOf.Randy);
+                }
+
+                Find.Storyteller.incidentQueue = new IncidentQueue();
+                var safetyLimit = 5000;
+
+                while (list.Count < drawAmount && safetyLimit > 0)
+                {
+                    safetyLimit--;
+                    Find.TickManager.DebugSetTicksGame(Find.TickManager.TicksGame + 1000);
+                    foreach (var fi in Find.Storyteller.MakeIncidentsForInterval())
                     {
-                        continue;
-                    }
-                    if (pool.Allows(fi.def) is false)
-                    {
-                        continue;
-                    }
-                    if (!ChesterChooseMod.settings.allowSameEventTwice && list.Any(i => i.def == fi.def))
-                    {
-                        continue;
-                    }
-                    if (!RaidExecutionUtility.EnsureExecutableRaid(fi))
-                    {
-                        continue;
-                    }
-                    list.Add(fi);
-                    if (list.Count >= drawAmount)
-                    {
-                        break;
+                        if (fi.IsBlacklisted())
+                        {
+                            continue;
+                        }
+                        if (pool.Allows(fi.def) is false)
+                        {
+                            continue;
+                        }
+                        if (!ChesterChooseMod.settings.allowSameEventTwice && list.Any(i => i.def == fi.def))
+                        {
+                            continue;
+                        }
+                        list.Add(fi);
+                        if (list.Count >= drawAmount)
+                        {
+                            break;
+                        }
                     }
                 }
             }
-
-            Find.TickManager.DebugSetTicksGame(ticksGameStart);
-            Find.Storyteller.incidentQueue = originalQueue;
-            foreach (var kvp in savedStates)
+            catch (Exception e)
             {
-                kvp.Value.CopyTo(kvp.Key.StoryState);
+                Log.Error("[Chester Choose] card generation threw, restoring game state: " + e);
+            }
+            finally
+            {
+                Find.TickManager.DebugSetTicksGame(ticksGameStart);
+                Find.Storyteller.incidentQueue = originalQueue;
+                foreach (var kvp in savedStates)
+                {
+                    kvp.Value.CopyTo(kvp.Key.StoryState);
+                }
+                if (useRandomDeck && Find.Storyteller.def != originalDef)
+                {
+                    SwitchStorytellerDef(originalDef);
+                }
             }
 
-            if (useRandomDeck)
-            {
-                Find.Storyteller.def = originalDef;
-                Find.Storyteller.Notify_DefChanged();
-            }
+            list.RemoveAll(fi => !EventViabilityUtility.CanActuallyFire(fi));
 
-            if (pool != CardPool.Any && list.Count < drawAmount)
+            if (list.Count < drawAmount)
             {
-                FillFromRandomPool(list, drawAmount, originalIncident?.parms?.target, pool);
+                FillFromRandomPool(list, drawAmount, originalIncident?.parms?.target ?? Find.AnyPlayerHomeMap, pool);
             }
 
             list.Shuffle();
+            EventViabilityUtility.PrimeCanFireNowCache(list);
             return list;
         }
     }

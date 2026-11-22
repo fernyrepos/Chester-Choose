@@ -6,6 +6,7 @@
     <description>Chester believes agency is the key to capitvating a curious minded audience while performing tricks with his dog Rico.\n\nWhen an event occurs, Chester will present you with multiple options for what the event could be. You draw from his deck, but the choice always lands upon you.</description>
     <supportedVersions>
         <li>1.6</li>
+        <li>1.7</li>
     </supportedVersions>
     <loadAfter>
         <li>Ludeon.RimWorld</li>
