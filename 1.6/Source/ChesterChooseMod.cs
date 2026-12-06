@@ -11,7 +11,7 @@ namespace ChesterChoose
         public ChesterChooseMod(ModContentPack pack) : base(pack)
         {
             settings = GetSettings<ChesterChooseSettings>();
-            new Harmony("ferny.ChesterChoose").PatchAll();
+            new Harmony("ferny.ChesterChoose").PatchAll(System.Reflection.Assembly.GetExecutingAssembly());
         }
 
         public override void DoSettingsWindowContents(Rect inRect)
